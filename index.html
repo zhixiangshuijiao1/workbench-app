@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="工作台">
+  <meta name="theme-color" content="#7BA7E0">
+  <meta name="description" content="马卡龙治愈手帐风个人工作台APP">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%237BA7E0'/%3E%3Cpath d='M256 80L289 178L388 178L310 238L338 336L256 278L174 336L202 238L124 178L223 178L256 80Z' fill='white'/%3E%3C/svg%3E">
+  <title>✦ 个人工作台 · 马卡龙治愈手帐</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="status-bar">
+      <span class="status-time" id="statusTime">14:38</span>
+      <span class="status-icons">📶 📶 🔋</span>
+    </div>
+    <div class="app" id="app">
+
+      <!-- ===== 左侧导航栏 ===== -->
+      <nav class="sidebar">
+        <div class="logo">
+          <svg class="logo-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.09 8.26L20.5 8.26L15.2 12.4L17.3 18.66L12 14.52L6.7 18.66L8.8 12.4L3.5 8.26L9.91 8.26L12 2Z"/></svg>
+        </div>
+        <div class="nav-list">
+          <button class="nav-item" data-panel="study" data-color="blue">
+            <svg class="nav-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.09 8.26L20.5 8.26L15.2 12.4L17.3 18.66L12 14.52L6.7 18.66L8.8 12.4L3.5 8.26L9.91 8.26L12 2Z"/></svg>
+            <span>学业</span>
+          </button>
+          <button class="nav-item" data-panel="work" data-color="teal">
+            <svg class="nav-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.09 8.26L20.5 8.26L15.2 12.4L17.3 18.66L12 14.52L6.7 18.66L8.8 12.4L3.5 8.26L9.91 8.26L12 2Z"/></svg>
+            <span>工作</span>
+          </button>
+          <button class="nav-item" data-panel="life" data-color="mint">
+            <svg class="nav-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.09 8.26L20.5 8.26L15.2 12.4L17.3 18.66L12 14.52L6.7 18.66L8.8 12.4L3.5 8.26L9.91 8.26L12 2Z"/></svg>
+            <span>生活</span>
+          </button>
+          <button class="nav-item" data-panel="me" data-color="lavender">
+            <svg class="nav-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.09 8.26L20.5 8.26L15.2 12.4L17.3 18.66L12 14.52L6.7 18.66L8.8 12.4L3.5 8.26L9.91 8.26L12 2Z"/></svg>
+            <span>关于我</span>
+          </button>
+          <button class="nav-item active" data-panel="global" data-color="amber">
+            <svg class="nav-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.09 8.26L20.5 8.26L15.2 12.4L17.3 18.66L12 14.52L6.7 18.66L8.8 12.4L3.5 8.26L9.91 8.26L12 2Z"/></svg>
+            <span>全局</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- ===== 右侧内容区 ===== -->
+      <main class="content">
+
+        <!-- ░░░ 面板1: 全局导航与速览 ░░░ -->
+        <section class="panel active" data-panel="global">
+          <div class="panel-scroll">
+            <div class="greeting-bar">
+              <div class="greeting-left">
+                <span class="greeting-text" id="greetingText">下午好 ✦</span>
+                <span class="greeting-date" id="greetingDate">7月30日 星期四</span>
+              </div>
+              <div class="greeting-avatar">✦</div>
+            </div>
+            <div class="quick-bar">
+              <button class="quick-pill" data-goto="study">📅 课表</button>
+              <button class="quick-pill" data-goto="work">✅ 待办</button>
+              <button class="quick-pill" data-goto="life">🛒 种草</button>
+              <button class="quick-pill" data-goto="life">💡 灵感</button>
+              <button class="quick-pill" data-goto="me">🏆 挑战</button>
+              <button class="quick-pill ai-pill">📊 AI周报</button>
+            </div>
+            <div class="section-header">
+              <svg class="section-star amber" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.09 8.26L20.5 8.26L15.2 12.4L17.3 18.66L12 14.52L6.7 18.66L8.8 12.4L3.5 8.26L9.91 8.26L12 2Z"/></svg>
+              <span class="section-title">全局速览</span>
+            </div>
+            <div class="card-grid" id="globalOverview"></div>
+            <div class="section-header">
+              <svg class="section-star amber" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.09 8.26L20.5 8.26L15.2 12.4L17.3 18.66L12 14.52L6.7 18.66L8.8 12.4L3.5 8.26L9.91 8.26L12 2Z"/></svg>
+              <span class="section-title">AI 智能报告</span>
+            </div>
+            <div class="card ai-report-card">
+              <div class="ai-tabs">
+                <button class="ai-tab active" data-tab="week">周报</button>
+                <button class="ai-tab" data-tab="month">月报</button>
+                <button class="ai-tab" data-tab="year">年报</button>
+              </div>
+              <div class="ai-scores">
+                <div class="score-item">
+                  <div class="score-ring" data-score="85"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="score-bg"/><circle cx="40" cy="40" r="34" class="score-fill" style="stroke-dasharray:213.6;stroke-dashoffset:32"/></svg><span class="score-num">85</span></div>
+                  <span class="score-label">效率</span>
+                </div>
+                <div class="score-item">
+                  <div class="score-ring" data-score="72"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="score-bg"/><circle cx="40" cy="40" r="34" class="score-fill" style="stroke-dasharray:213.6;stroke-dashoffset:59.8"/></svg><span class="score-num">72</span></div>
+                  <span class="score-label">专注</span>
+                </div>
+                <div class="score-item">
+                  <div class="score-ring" data-score="90"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="score-bg"/><circle cx="40" cy="40" r="34" class="score-fill" style="stroke-dasharray:213.6;stroke-dashoffset:21.4"/></svg><span class="score-num">90</span></div>
+                  <span class="score-label">完成</span>
+                </div>
+                <div class="score-item">
+                  <div class="score-ring" data-score="68"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="score-bg"/><circle cx="40" cy="40" r="34" class="score-fill" style="stroke-dasharray:213.6;stroke-dashoffset:68.4"/></svg><span class="score-num">68</span></div>
+                  <span class="score-label">平衡</span>
+                </div>
+              </div>
+              <div class="ai-summary">
+                <span class="ai-tag">✦ 本周亮点</span>
+                <p>学习完成率提升 12%，工作项目推进顺利。建议下周增加运动打卡频率，平衡生活节奏。</p>
+              </div>
+            </div>
+            <div class="section-header">
+              <svg class="section-star amber" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.09 8.26L20.5 8.26L15.2 12.4L17.3 18.66L12 14.52L6.7 18.66L8.8 12.4L3.5 8.26L9.91 8.26L12 2Z"/></svg>
+              <span class="section-title">快捷入口</span>
+            </div>
+            <div class="entry-grid">
+              <button class="entry-item blue" data-goto="study"><span class="entry-icon">📚</span><span>学业</span></button>
+              <button class="entry-item teal" data-goto="work"><span class="entry-icon">💼</span><span>工作</span></button>
+              <button class="entry-item mint" data-goto="life"><span class="entry-icon">🌿</span><span>生活</span></button>
+              <button class="entry-item lavender" data-goto="me"><span class="entry-icon">🌙</span><span>关于我</span></button>
+              <button class="entry-item yellow" data-goto="study"><span class="entry-icon">📁</span><span>文件仓库</span></button>
+              <button class="entry-item pink" data-goto="me"><span class="entry-icon">📦</span><span>存档</span></button>
+            </div>
+            <div class="bottom-spacer"></div>
+          </div>
+        </section>
+
+        <!-- ░░░ 面板2: 学业总控台 ░░░ -->
+        <section class="panel" data-panel="study">
+          <div class="panel-scroll">
+            <div class="panel-header">
+              <svg class="header-star blue" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.09 8.26L20.5 8.26L15.2 12.4L17.3 18.66L12 14.52L6.7 18.66L8.8 12.4L3.5 8.26L9.91 8.26L12 2Z"/></svg>
+              <h2>学业总控台</h2>
+            </div>
+
+            <!-- 今日课表与作业 -->
+            <div class="card blue-card">
+              <div class="card-head">
+                <span class="card-title blue-text">★ 今日课表与作业</span>
+                <button class="card-action" data-action="openSchedule">⚙ 课表设置</button>
+              </div>
+              <div class="sub-title blue-text">★ 今日课表 <span id="todayWeekday" class="weekday-tag"></span></div>
+              <div data-list="todaySchedule"></div>
+              <div class="sub-title pink-text">★ 今日作业</div>
+              <div data-list="homework"></div>
+              <div class="add-row">
+                <input type="text" class="add-input" placeholder="添加作业，如：高数·习题集P45" data-add-input="homework">
+                <button class="add-btn pink-add" data-add-btn="homework">+</button>
+              </div>
+            </div>
+
+            <!-- 考试与证书日历 -->
+            <div class="card pink-card">
+              <div class="card-head">
+                <span class="card-title pink-text">★ 考试与证书日历</span>
+              </div>
+              <div data-list="exams"></div>
+              <div class="add-row">
+                <input type="text" class="add-input" placeholder="添加考试，如：高数期中考·08/15" data-add-input="exams">
+                <button class="add-btn pink-add" data-add-btn="exams">+</button>
+              </div>
+            </div>
+
+            <!-- 学习资料 -->
+            <div class="card mint-card">
+              <div class="card-head">
+                <span class="card-title mint-text">★ 学习资料</span>
+                <span class="file-count" id="studyFileCount"></span>
+              </div>
+              <div class="file-list" data-file-list="study"></div>
+              <div class="drop-zone" data-file-zone="study">
+                <input type="file" multiple hidden data-file-input="study">
+                <span class="drop-plus">⬆</span>
+                <span class="drop-text">将学习资料文件拖拽至此处保存</span>
+                <span class="drop-hint">或点击选择文件</span>
+              </div>
+            </div>
+
+            <!-- 自定义扩展区 -->
+            <div class="card lavender-card">
+              <div class="card-head">
+                <span class="card-title lavender-text">★ 自定义扩展区</span>
+                <button class="card-action" data-action="addCustom" data-section="study">+ 添加板块</button>
+              </div>
+              <div data-custom="study"></div>
+              <div class="empty-hint" data-empty="study-custom">还没有自定义板块，点击「添加板块」创建吧 ✦</div>
+            </div>
+            <div class="bottom-spacer"></div>
+          </div>
+        </section>
+
+        <!-- ░░░ 面板3: 工作总控台 ░░░ -->
+        <section class="panel" data-panel="work">
+          <div class="panel-scroll">
+            <div class="panel-header">
+              <svg class="header-star teal" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.09 8.26L20.5 8.26L15.2 12.4L17.3 18.66L12 14.52L6.7 18.66L8.8 12.4L3.5 8.26L9.91 8.26L12 2Z"/></svg>
+              <h2>工作总控台</h2>
+            </div>
+
+            <!-- 今日待办 -->
+            <div class="card teal-card">
+              <div class="card-head">
+                <span class="card-title teal-text">★ 今日待办</span>
+              </div>
+              <div data-list="todos"></div>
+              <div class="add-row">
+                <input type="text" class="add-input" placeholder="添加待办事项" data-add-input="todos">
+                <button class="add-btn teal-add" data-add-btn="todos">+</button>
+              </div>
+            </div>
+
+            <!-- 项目看板 -->
+            <div class="card yellow-card">
+              <div class="card-head">
+                <span class="card-title yellow-text">★ 大型活动项目看板</span>
+              </div>
+              <div data-list="projects"></div>
+              <div class="add-row">
+                <input type="text" class="add-input" placeholder="添加项目" data-add-input="projects">
+                <button class="add-btn yellow-add" data-add-btn="projects">+</button>
+              </div>
+            </div>
+
+            <!-- 团队成员 -->
+            <div class="card lavender-card">
+              <div class="card-head">
+                <span class="card-title lavender-text">★ 团队成员记录</span>
+              </div>
+              <div data-list="team"></div>
+              <div class="add-row">
+                <input type="text" class="add-input" placeholder="添加成员，如：小明·设计师" data-add-input="team">
+                <button class="add-btn lavender-add" data-add-btn="team">+</button>
+              </div>
+            </div>
+
+            <!-- 会议与决策 -->
+            <div class="card pink-card">
+              <div class="card-head">
+                <span class="card-title pink-text">★ 会议与决策记录</span>
+              </div>
+              <div data-list="meetings"></div>
+              <div class="add-row">
+                <input type="text" class="add-input" placeholder="添加会议记录" data-add-input="meetings">
+                <button class="add-btn pink-add" data-add-btn="meetings">+</button>
+              </div>
+            </div>
+
+            <!-- 工作文件 -->
+            <div class="card blue-card">
+              <div class="card-head">
+                <span class="card-title blue-text">★ 工作文件</span>
+                <span class="file-count" id="workFileCount"></span>
+              </div>
+              <div class="file-list" data-file-list="work"></div>
+              <div class="drop-zone blue-drop" data-file-zone="work">
+                <input type="file" multiple hidden data-file-input="work">
+                <span class="drop-plus blue-plus">⬆</span>
+                <span class="drop-text blue-drop-text">将工作文件拖拽至此处保存</span>
+                <span class="drop-hint blue-hint">或点击选择文件</span>
+              </div>
+            </div>
+            <div class="bottom-spacer"></div>
+          </div>
+        </section>
+
+        <!-- ░░░ 面板4: 生活区 ░░░ -->
+        <section class="panel" data-panel="life">
+          <div class="panel-scroll">
+            <div class="panel-header">
+              <svg class="header-star mint" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.09 8.26L20.5 8.26L15.2 12.4L17.3 18.66L12 14.52L6.7 18.66L8.8 12.4L3.5 8.26L9.91 8.26L12 2Z"/></svg>
+              <h2>生活区</h2>
+            </div>
+
+            <!-- 种草清单 -->
+            <div class="card pink-card">
+              <div class="card-head">
+                <span class="card-title red-text">★ 种草清单</span>
+              </div>
+              <div data-list="wishlist"></div>
+              <div class="add-row">
+                <input type="text" class="add-input" placeholder="添加种草好物" data-add-input="wishlist">
+                <button class="add-btn pink-add" data-add-btn="wishlist">+</button>
+              </div>
+            </div>
+
+            <!-- 打卡清单 -->
+            <div class="card yellow-card">
+              <div class="card-head">
+                <span class="card-title yellow-text">★ 打卡清单</span>
+              </div>
+              <div data-list="habits"></div>
+              <div class="add-row">
+                <input type="text" class="add-input" placeholder="添加打卡项目" data-add-input="habits">
+                <button class="add-btn yellow-add" data-add-btn="habits">+</button>
+              </div>
+            </div>
+
+            <!-- 灵感与随笔池 -->
+            <div class="card lavender-card">
+              <div class="card-head">
+                <span class="card-title lavender-text">★ 灵感与随笔池</span>
+              </div>
+              <div data-list="inspirations"></div>
+              <div class="add-row">
+                <input type="text" class="add-input" placeholder="记录一个灵感..." data-add-input="inspirations">
+                <button class="add-btn lavender-add" data-add-btn="inspirations">+</button>
+              </div>
+            </div>
+
+            <!-- 生活任务清单 -->
+            <div class="card orange-card">
+              <div class="card-head">
+                <span class="card-title yellow-text">★ 生活任务清单</span>
+              </div>
+              <div data-list="lifeTasks"></div>
+              <div class="add-row">
+                <input type="text" class="add-input" placeholder="添加生活任务" data-add-input="lifeTasks">
+                <button class="add-btn yellow-add" data-add-btn="lifeTasks">+</button>
+              </div>
+            </div>
+            <div class="bottom-spacer"></div>
+          </div>
+        </section>
+
+        <!-- ░░░ 面板5: 关于我自己 ░░░ -->
+        <section class="panel" data-panel="me">
+          <div class="panel-scroll">
+            <div class="panel-header">
+              <svg class="header-star lavender" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.09 8.26L20.5 8.26L15.2 12.4L17.3 18.66L12 14.52L6.7 18.66L8.8 12.4L3.5 8.26L9.91 8.26L12 2Z"/></svg>
+              <h2>关于我自己</h2>
+            </div>
+
+            <!-- 本月养成挑战 -->
+            <div class="card lavender-card">
+              <div class="card-head">
+                <span class="card-title lavender-text">★ 本月养成挑战</span>
+              </div>
+              <div data-list="challenges"></div>
+              <div class="add-row">
+                <input type="text" class="add-input" placeholder="添加新挑战" data-add-input="challenges">
+                <button class="add-btn lavender-add" data-add-btn="challenges">+</button>
+              </div>
+            </div>
+
+            <!-- 每日记录 -->
+            <div class="card pink-card">
+              <div class="card-head">
+                <span class="card-title pink-text">★ 每日记录</span>
+              </div>
+              <div data-list="dailyRecords"></div>
+              <div class="add-row">
+                <input type="text" class="add-input" placeholder="添加记录分类" data-add-input="dailyRecords">
+                <button class="add-btn pink-add" data-add-btn="dailyRecords">+</button>
+              </div>
+            </div>
+
+            <!-- 社交关系图谱 -->
+            <div class="card mint-card">
+              <div class="card-head">
+                <span class="card-title mint-text">★ 社交关系图谱</span>
+              </div>
+              <div data-list="social"></div>
+              <div class="add-row">
+                <input type="text" class="add-input" placeholder="添加关系分组" data-add-input="social">
+                <button class="add-btn mint-add" data-add-btn="social">+</button>
+              </div>
+            </div>
+
+            <!-- 灵感便签 -->
+            <div class="card yellow-card">
+              <div class="card-head">
+                <span class="card-title yellow-text">★ 灵感便签</span>
+                <button class="card-action" data-action="addNote">+ 新便签</button>
+              </div>
+              <div data-list="stickyNotes"></div>
+              <div class="empty-hint" data-empty="notes">还没有便签，点击「新便签」写下你的感悟 ✦</div>
+            </div>
+            <div class="bottom-spacer"></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ===== 课表设置弹窗 ===== -->
+  <div class="modal-overlay" id="scheduleModal">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="modal-title">⚙ 设置周课表</span>
+        <button class="modal-close" data-close-modal>✕</button>
+      </div>
+      <div class="modal-body" id="scheduleEditor">
+        <!-- JS renders 7 day rows here -->
+      </div>
+      <div class="modal-foot">
+        <button class="modal-btn cancel-btn" data-close-modal>取消</button>
+        <button class="modal-btn save-btn" id="saveSchedule">保存课表</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 自定义板块弹窗 ===== -->
+  <div class="modal-overlay" id="customModal">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="modal-title" id="customModalTitle">+ 添加自定义板块</span>
+        <button class="modal-close" data-close-modal>✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">板块名称</label>
+          <input type="text" class="form-input" id="customTitle" placeholder="如：考研复习、竞赛备赛、实习跟踪">
+        </div>
+        <div class="form-group">
+          <label class="form-label">板块内容</label>
+          <textarea class="form-textarea" id="customContent" placeholder="写下你想记录的内容..." rows="4"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="modal-btn cancel-btn" data-close-modal>取消</button>
+        <button class="modal-btn save-btn" id="saveCustom">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 便签弹窗 ===== -->
+  <div class="modal-overlay" id="noteModal">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="modal-title">✎ 写便签</span>
+        <button class="modal-close" data-close-modal>✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">金句 / 标题</label>
+          <input type="text" class="form-input" id="noteQuote" placeholder="一句话点亮自己">
+        </div>
+        <div class="form-group">
+          <label class="form-label">正文</label>
+          <textarea class="form-textarea" id="noteBody" placeholder="写下你的感悟..." rows="4"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="modal-btn cancel-btn" data-close-modal>取消</button>
+        <button class="modal-btn save-btn" id="saveNote">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // PWA Service Worker 注册
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
