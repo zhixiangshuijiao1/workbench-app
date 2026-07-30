@@ -1,0 +1,18 @@
+{
+  "name": "个人工作台 - 马卡龙治愈手帐",
+  "short_name": "工作台",
+  "description": "马卡龙治愈手帐风个人工作台APP - 学业/工作/生活/关于我/全局导航",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7FAFE",
+  "theme_color": "#7BA7E0",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%237BA7E0'/%3E%3Cpath d='M256 80L289 178L388 178L310 238L338 336L256 278L174 336L202 238L124 178L223 178L256 80Z' fill='white'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
