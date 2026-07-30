@@ -1,5 +1,5 @@
-// Service Worker - 离线缓存支持
-const CACHE_NAME = 'workbench-v2';
+// Service Worker - 离线缓存支持 v4
+const CACHE_NAME = 'workbench-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -11,9 +11,7 @@ const ASSETS = [
 // 安装时缓存核心资源
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS);
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
   );
   self.skipWaiting();
 });
@@ -30,22 +28,18 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// 离线优先策略
+// 网络优先策略 — 确保用户总是看到最新版本，离线时回退到缓存
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      return cached || fetch(event.request).then((response) => {
-        // 缓存新资源
-        if (response.status === 200 && response.type === 'basic') {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        }
-        return response;
-      }).catch(() => {
-        // 离线时返回缓存
-        return cached;
-      });
+    fetch(event.request).then((response) => {
+      if (response.status === 200 && response.type === 'basic') {
+        const clone = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+      }
+      return response;
+    }).catch(() => {
+      return caches.match(event.request);
     })
   );
 });
